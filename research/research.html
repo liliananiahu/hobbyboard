@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HobbyBoard — ресерч</title>
+  <script src="../_nav/nav.js" data-root="../" defer></script>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #1e222b;
+      --line: #2a2f3a;
+      --text: #e7e9ee;
+      --muted: #9aa1ad;
+      --accent: #9db8ff;
+      --warn: #f2c27b;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 1080px; padding: 48px 40px 96px; }
+    h1 { font-size: 32px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em; }
+    h2 { font-size: 22px; margin: 64px 0 8px; padding-top: 24px; border-top: 1px solid var(--line); }
+    h3 { font-size: 16px; margin: 32px 0 10px; color: var(--text); }
+    p, li { color: var(--text); }
+    .muted, .meta { color: var(--muted); }
+    .meta { font-size: 13px; margin: 0 0 24px; }
+    .lead { font-size: 17px; max-width: 760px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    sup a { font-size: 10px; font-weight: 600; padding: 0 1px; }
+    strong { color: #fff; }
+
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 8px; padding: 0; list-style: none; }
+    .toc a {
+      display: inline-block; padding: 6px 12px; border: 1px solid var(--line);
+      border-radius: 999px; color: var(--text); font-size: 13px;
+    }
+    .toc a:hover { background: var(--surface-2); text-decoration: none; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 16px 20px; margin: 16px 0;
+    }
+    .card h3 { margin-top: 0; }
+    .note { border-left: 3px solid var(--warn); background: var(--surface); padding: 12px 16px; border-radius: 0 var(--radius) var(--radius) 0; margin: 16px 0; }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--muted); border: 1px solid var(--line);
+      border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 1px;
+    }
+    .unconfirmed { color: var(--warn); font-weight: 600; }
+
+    .table-wrap { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: var(--radius); }
+    table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 13.5px; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    thead th { background: var(--surface-2); font-weight: 600; position: sticky; top: 0; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody th { background: var(--surface); font-weight: 600; width: 160px; }
+    td.num { text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+    .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    ol.big { padding-left: 20px; }
+    ol.big li { margin-bottom: 10px; }
+
+    .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin: 16px 0; }
+    .shot { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .shot a { display: block; }
+    .shot img { display: block; width: 100%; height: 200px; object-fit: cover; object-position: top center; background: #000; }
+    .shot figcaption { padding: 8px 12px 10px; font-size: 12.5px; color: var(--muted); }
+    .shot figcaption b { color: var(--text); font-weight: 600; }
+
+    .sources { font-size: 13px; color: var(--muted); }
+    .sources dt { color: var(--text); font-weight: 600; margin-top: 14px; }
+    .sources dd { margin: 2px 0 0; }
+    .sources li { color: var(--muted); }
+    .sources :target { background: var(--surface-2); outline: 1px solid var(--accent); border-radius: 4px; }
+
+    @media (max-width: 720px) {
+      main { padding: 28px 18px 64px; }
+      h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>HobbyBoard — ресерч</h1>
+  <p class="meta">2026-12-03 · зведення кроків 03–06 · джерело тексту: <a href="research.md">research/research.md</a></p>
+  <p class="lead">Чи є на ринку продукт, який допомагає втомленій людині швидко вибрати щось із того, що їй уже точно подобається, і при цьому не тисне? Коротко: майже ні. Найближчий конкурент тисне саме в момент вибору.</p>
+
+  <ul class="toc">
+    <li><a href="#competitors">1. Конкуренти</a></li>
+    <li><a href="#benchmark">2. Бенчмарк</a></li>
+    <li><a href="#patterns">3. Патерни</a></li>
+    <li><a href="#conclusions">4. Висновки</a></li>
+    <li><a href="#screens">Скріни</a></li>
+    <li><a href="#sources">Джерела</a></li>
+  </ul>
+
+  <div class="note">
+    <strong>Звідки дані.</strong> <span class="tag">власний акаунт</span>нічого: тека <code>research/screens/own/</code> не існує.
+    <span class="tag">публічні сторінки</span>усе інше: App Store, Google Play, відгуки з App Store, iTunes Lookup API, сайти компаній і статті.
+    Застосунки не встановлювались. Перший екран і флоу взяті з маркетингових скриншотів у сторах.
+    Сайт Letterboxd закритий перевіркою Cloudflare для автоматичного браузера, тому факти про нього взято з тексту сторінки.
+    Де джерела немає, стоїть позначка <span class="unconfirmed">дані не підтверджені</span>.
+  </div>
+
+  <!-- ============ 1 ============ -->
+  <h2 id="competitors">1. Конкуренти</h2>
+  <p class="muted"><span class="tag">публічні сторінки</span>Детально: <a href="notes/04-matrix.md">notes/04-matrix.md</a>. Список кандидатів: <a href="notes/03-competitors.md">notes/03-competitors.md</a>.</p>
+  <p>П'ять продуктів із трьох груп: <strong>хард</strong> — Someday, FritterPop; <strong>софт</strong> — Mapstr, Daylio; <strong>аспіраційний</strong> — Letterboxd.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Вісь під HobbyBoard</th><th>Someday · хард</th><th>FritterPop · хард</th><th>Mapstr · софт</th><th>Daylio · софт</th><th>Letterboxd · аспіраційний</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>1. Перший екран</th>
+          <td>«Featured This Week»: 3 великі кольорові картки занять, під кожною «2 years ago» <sup><a href="#src-SD-1">SD-1</a></sup></td>
+          <td>«What Should I Do?»: поле «New item» і простий список, знизу ручка, яку тягнуть вгору <sup><a href="#src-FP-1">FP-1</a></sup></td>
+          <td>Мапа з кольоровими пінами, Map / List, велика «+» <sup><a href="#src-MP-1">MP-1</a></sup></td>
+          <td>Календар настрою; ключовий екран — «How are you?» з 5 емодзі <sup><a href="#src-DY-1">DY-1</a></sup></td>
+          <td>Застосунок: доступ обмежений, потрібен вхід <sup><a href="#src-LB-2">LB-2</a></sup>. Сайт: «Track films you've watched. Save those you want to see…» <sup><a href="#src-LB-3">LB-3</a></sup></td>
+        </tr>
+        <tr>
+          <th>2. Ключова задача: «швидко вибрати щось із того, що мені вже точно подобається»</th>
+          <td>3 картки тижня → тап → варіанти й кнопка Shuffle; «roll the dice» для улюбленого <sup><a href="#src-SD-1">SD-1</a> <a href="#src-SD-2">SD-2</a></sup></td>
+          <td>Потягнути вгору → одне випадкове заняття з конфеті → «Completed» або «Return» <sup><a href="#src-FP-1">FP-1</a> <a href="#src-FP-2">FP-2</a></sup></td>
+          <td>Окремого вибору немає: людина переглядає мапу й теги; «AI suggestions by mood» лише в Plus <sup><a href="#src-MP-1">MP-1</a> <a href="#src-MP-2">MP-2</a></sup></td>
+          <td>Вибору немає, лише запис уже зробленого; статистика підказує опосередковано <sup><a href="#src-DY-1">DY-1</a> <a href="#src-DY-2">DY-2</a></sup></td>
+          <td>Watchlist + сортування Shuffle у публічних списках <sup><a href="#src-LB-1">LB-1</a> <a href="#src-LB-4">LB-4</a></sup>. Shuffle для власного Watchlist у застосунку — <span class="unconfirmed">дані не підтверджені</span></td>
+        </tr>
+        <tr>
+          <th>3. Тиск трекерів, серій і нагадувань</th>
+          <td><strong>Так, одразу:</strong> «2 years ago» на картках, пуш щосереди о 10:00 <sup><a href="#src-SD-1">SD-1</a> <a href="#src-SD-2">SD-2</a></sup></td>
+          <td><strong>Майже ні:</strong> «No pressure, no deadlines», але є список «Completed» <sup><a href="#src-FP-1">FP-1</a> <a href="#src-FP-2">FP-2</a></sup></td>
+          <td>Серій немає; сповіщення поруч з місцем <sup><a href="#src-MP-3">MP-3</a></sup>; пейвол на власні списки <sup><a href="#src-MP-4">MP-4</a></sup></td>
+          <td><strong>Так, найсильніше:</strong> цілі, досягнення, «Year in Pixels» <sup><a href="#src-DY-1">DY-1</a> <a href="#src-DY-2">DY-2</a></sup>; «1064 days in a row» <sup><a href="#src-DY-3">DY-3</a></sup></td>
+          <td>Серій немає; соціальна стрічка, рейтинги; реклама, яка засмучує <sup><a href="#src-LB-1">LB-1</a> <a href="#src-LB-5">LB-5</a></sup></td>
+        </tr>
+        <tr>
+          <th>4. Як задача завершується</th>
+          <td>Галочка → історія виконань, оновлюється «… ago» <sup><a href="#src-SD-1">SD-1</a> <a href="#src-SD-4">SD-4</a></sup></td>
+          <td>«Completed» → список «Completed Tasks» <sup><a href="#src-FP-1">FP-1</a></sup></td>
+          <td>Позначка «Tried» + нотатка, рейтинг, фото <sup><a href="#src-MP-2">MP-2</a></sup></td>
+          <td>Запис → календар, статистика <sup><a href="#src-DY-1">DY-1</a> <a href="#src-DY-2">DY-2</a></sup></td>
+          <td>Запис у Diary: дата, рейтинг, рецензія, теги <sup><a href="#src-LB-1">LB-1</a> <a href="#src-LB-2">LB-2</a></sup></td>
+        </tr>
+        <tr>
+          <th>5. Мова інтерфейсу</th>
+          <td>8 мов, <strong>української немає</strong> <sup><a href="#src-SD-3">SD-3</a></sup></td>
+          <td>лише EN <sup><a href="#src-FP-3">FP-3</a></sup></td>
+          <td>11 мов, <strong>української немає</strong> <sup><a href="#src-MP-5">MP-5</a></sup></td>
+          <td>46 мов, <strong>українська є</strong> <sup><a href="#src-DY-4">DY-4</a></sup></td>
+          <td>лише EN <sup><a href="#src-LB-6">LB-6</a></sup></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid3">
+    <div class="card">
+      <h3>Три спільні патерни ринку</h3>
+      <ol class="big">
+        <li><strong>Випадковий вибір замість рекомендації.</strong> Продукти тасують те, що людина відібрала сама: Someday <sup><a href="#src-SD-1">SD-1</a> <a href="#src-SD-2">SD-2</a></sup>, FritterPop <sup><a href="#src-FP-1">FP-1</a></sup>, Shuffle у Letterboxd <sup><a href="#src-LB-4">LB-4</a></sup>.</li>
+        <li><strong>Поділ «хочу» / «вже було».</strong> To try / Tried <sup><a href="#src-MP-2">MP-2</a></sup>, Watchlist / Diary <sup><a href="#src-LB-1">LB-1</a></sup>, список / Completed <sup><a href="#src-FP-1">FP-1</a></sup>. Скрізь це статус виконання, а не «мені це точно подобається».</li>
+        <li><strong>Завершення = запис в історію, яка стає метрикою.</strong> Таймер «2 years ago» <sup><a href="#src-SD-1">SD-1</a></sup>, статистика й серії в Daylio <sup><a href="#src-DY-2">DY-2</a> <a href="#src-DY-3">DY-3</a></sup>.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Три відмінності</h3>
+      <ol class="big">
+        <li><strong>Хто починає вибір.</strong> Someday надсилає пуш <sup><a href="#src-SD-2">SD-2</a></sup>, Daylio нагадує <sup><a href="#src-DY-2">DY-2</a></sup>. FritterPop нагадувань не згадує <sup><a href="#src-FP-2">FP-2</a></sup>. Чи надсилає пуші Letterboxd — <span class="unconfirmed">дані не підтверджені</span>.</li>
+        <li><strong>Варіанти всередині заняття.</strong> Модель «заняття → варіанти + Shuffle» є лише в Someday <sup><a href="#src-SD-1">SD-1</a></sup>. У FritterPop список плоский, хоча є теки <sup><a href="#src-FP-2">FP-2</a></sup>. У Mapstr і Letterboxd кожен пункт уже конкретний <sup><a href="#src-MP-1">MP-1</a> <a href="#src-LB-1">LB-1</a></sup>.</li>
+        <li><strong>Мова.</strong> Українська є лише в «трекерному» Daylio <sup><a href="#src-DY-4">DY-4</a></sup>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ============ 2 ============ -->
+  <h2 id="benchmark">2. Бенчмарк</h2>
+  <p class="muted"><span class="tag">публічні сторінки</span>Детально: <a href="notes/05-benchmark.md">notes/05-benchmark.md</a>.</p>
+  <div class="card">
+    <h3>Вимір: тиск трекерів, серій і нагадувань</h3>
+    <p>Назва — словами брифу (CLAUDE.md, «Аудиторія»). На цій осі ринок найслабший (матриця, вісь 3).</p>
+    <p><strong>Чого не бачить людина:</strong> простору, де її пауза нічого не означає. Щойно з'являється історія, вона стає таймером, серією, статистикою або пушем.</p>
+  </div>
+
+  <p>Сім критеріїв (1 — максимальний тиск, 5 — тиску немає): <strong>К1</strong> хто починає розмову · <strong>К2</strong> серії й лічильники · <strong>К3</strong> реакція на паузу · <strong>К4</strong> мова без обов'язку · <strong>К5</strong> історія без оцінки · <strong>К6</strong> порівняння з іншими · <strong>К7</strong> тиск монетизації. «—» означає, що публічних даних немає (<span class="unconfirmed">дані не підтверджені</span>).</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Продукт · ніша</th><th>К1</th><th>К2</th><th>К3</th><th>К4</th><th>К5</th><th>К6</th><th>К7</th><th>Середнє</th><th>Джерела</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Are.na · колекції</th><td class="num">—</td><td class="num">5</td><td class="num">5</td><td class="num">—</td><td class="num">4</td><td class="num">5</td><td class="num">4</td><td class="num">4,7</td><td><sup><a href="#src-AR-1">AR-1</a> <a href="#src-AR-2">AR-2</a> <a href="#src-AR-3">AR-3</a></sup></td></tr>
+        <tr><th>Things 3 · справи</th><td class="num">5</td><td class="num">5</td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">5</td><td class="num">5</td><td class="num">4,6</td><td><sup><a href="#src-TH-1">TH-1</a> <a href="#src-TH-3">TH-3</a></sup></td></tr>
+        <tr><th>Gentler Streak · фітнес</th><td class="num">3</td><td class="num">3</td><td class="num">5</td><td class="num">5</td><td class="num">3</td><td class="num">4</td><td class="num">4</td><td class="num">3,9</td><td><sup><a href="#src-GS-1">GS-1</a> <a href="#src-GS-2">GS-2</a></sup></td></tr>
+        <tr><th>How We Feel · емоції</th><td class="num">3</td><td class="num">4</td><td class="num">—</td><td class="num">4</td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">3,8</td><td><sup><a href="#src-HW-1">HW-1</a> <a href="#src-HW-2">HW-2</a></sup></td></tr>
+        <tr><th>Finch · self-care</th><td class="num">—</td><td class="num">2</td><td class="num">4</td><td class="num">4</td><td class="num">2</td><td class="num">—</td><td class="num">3</td><td class="num">3,0</td><td><sup><a href="#src-FI-2">FI-2</a> <a href="#src-FI-4">FI-4</a></sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid3">
+    <div class="card">
+      <h3>Топ-3 механізми для MVP</h3>
+      <ol class="big">
+        <li><strong>Простий список записів замість статистики</strong> (Things 3, Logbook <sup><a href="#src-TH-3">TH-3</a></sup>). Бриф уже вимагає зберігати історію, але не показувати її як статистику. Things показує, що продукт від цього не стає порожнім: 28 тис. оцінок, середня 4,8 <sup><a href="#src-TH-1">TH-1</a></sup>.</li>
+        <li><strong>Жодних чисел на картках</strong> (Are.na: без лайків, «favorites» і рекомендацій <sup><a href="#src-AR-1">AR-1</a> <a href="#src-AR-3">AR-3</a></sup>). Саме цим ми відрізняємося від «2 years ago» у Someday <sup><a href="#src-SD-1">SD-1</a></sup>. Давність працює лише всередині випадкового вибору.</li>
+        <li><strong>Мова дозволу</strong> (Gentler Streak: «If a 15-minute walk is what your body can do at that moment, that's great» <sup><a href="#src-GS-2">GS-2</a></sup>, «No scores to chase» <sup><a href="#src-GS-1">GS-1</a></sup>). Позитивне правило на додачу до списку заборонених слів: «Гарного часу», а «ні» на «Вдалося?» звучить так само спокійно, як «так».</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Що не спрацює</h3>
+      <p><strong>«М'яка серія» з паузою й ремонтом</strong> (Finch). Серія рахує кожне відкриття застосунку, її «ремонтують» за внутрішню валюту, а Pause Mode її заморожує <sup><a href="#src-FI-2">FI-2</a></sup>. Mobbin, розібравши 859 серій, показує, що вони тримаються на страху втрати <sup><a href="#src-FI-4">FI-4</a></sup>. Пауза лише пом'якшує тиск, який серія сама створює. У HobbyBoard нема чого ставити на паузу, і бриф забороняє слово «серія».</p>
+    </div>
+  </div>
+
+  <!-- ============ 3 ============ -->
+  <h2 id="patterns">3. Патерни</h2>
+  <p class="muted"><span class="tag">CLAUDE.md + публічні сторінки</span>Детально: <a href="notes/06-patterns.md">notes/06-patterns.md</a>.</p>
+  <p><strong>Ключова задача:</strong> втомлена людина у вільний час швидко вибирає заняття з того, що їй уже точно подобається.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Патерн</th><th>Хто звужує вибір</th><th>Рішень у людини</th><th>Потрібна розмітка даних</th><th>Ризик тиску</th><th>Для нас</th></tr></thead>
+      <tbody>
+        <tr><th>1. Перегляд каталогу</th><td>людина</td><td>багато</td><td>ні</td><td>низький</td><td>на головному екрані (сітка дій)</td></tr>
+        <tr><th>2. «Кілька з перевіреного»</th><td>застосунок частково</td><td>одне з трьох</td><td>ні</td><td>низький</td><td><strong>обраний</strong></td></tr>
+        <tr><th>3. Один випадковий</th><td>застосунок повністю</td><td>прийняти чи ні</td><td>ні</td><td>середній</td><td>другий, за умови</td></tr>
+        <tr><th>4. Опитувальник → фільтр</th><td>людина через відповіді</td><td>1–3 відповіді + вибір</td><td>так</td><td>середній</td><td>після MVP</td></tr>
+        <tr><th>5. Проактивна пропозиція</th><td>застосунок сам</td><td>прийняти чи ні</td><td>ні</td><td>високий</td><td>не підходить</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Обраний: «кілька з перевіреного» (3 випадкові з пулу людини)</h3>
+    <p>Найближчий приклад на ринку — Someday <sup><a href="#src-SD-1">SD-1</a></sup>.</p>
+    <ol class="big">
+      <li><strong>Пул уже «точно подобається».</strong> Варіанти діляться на «перевірене» і «хочу спробувати», а дії людина створює сама (CLAUDE.md, «Суть»). Будь-який із трьох — нормальна відповідь.</li>
+      <li><strong>Це і є наш MVP-флоу.</strong> 3 варіанти віялом, зважені за давністю, кнопка «Інші три». Якщо в «перевіреному» менше трьох, бракує доповнюється з «хочу спробувати» (CLAUDE.md, «6.1 Вибір»).</li>
+      <li><strong>Вибір лишається за людиною.</strong> Це відповідає принципу «полиця, а не тренер» і аудиторії, яка погано реагує на тиск (CLAUDE.md, «Головний принцип», «Аудиторія»).</li>
+    </ol>
+    <p class="muted">На головному екрані працює перегляд каталогу (сітка дій), тож реальний флоу поєднує обидва патерни. «Вибери за мене» на рівні дій варто додавати лише тоді, коли тест покаже, що людина зависає над сіткою. Пуші не підходять: сповіщення поза межами MVP і суперечать принципу «не нагадує».</p>
+  </div>
+
+  <!-- ============ 4 ============ -->
+  <h2 id="conclusions">4. Висновки: прогалини → гіпотези</h2>
+  <p class="muted">Гіпотези перевіряємо на юзабіліті-тесті з 5–7 людьми (CLAUDE.md, «Як зрозуміти, що працює»), якщо не вказано інше.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Прогалина ринку</th><th>Гіпотеза</th><th>Звідки випливає</th></tr></thead>
+      <tbody>
+        <tr><th>1</th>
+          <td>Історія занять одразу стає тиском: «2 years ago» на картці <sup><a href="#src-SD-1">SD-1</a></sup>, серії й цілі <sup><a href="#src-DY-2">DY-2</a> <a href="#src-DY-3">DY-3</a></sup>.</td>
+          <td><strong>Якщо</strong> на картках немає жодних чисел і давності, а історія — це простий список записів, <strong>то</strong> людина вибирає, не відчуваючи, що здає звіт. Перевіряємо: питання після тесту про відчуття тиску.</td>
+          <td><a href="#competitors">§1</a> вісь 3, патерн 3 · <a href="#benchmark">§2</a> механізми 1–2</td></tr>
+        <tr><th>2</th>
+          <td>«Вже було» на ринку означає «виконано», а не «подобається» <sup><a href="#src-FP-1">FP-1</a> <a href="#src-MP-2">MP-2</a> <a href="#src-LB-1">LB-1</a></sup>.</td>
+          <td><strong>Якщо</strong> група називається «перевірене», а «так» на «Вдалося?» переводить варіант у неї й лишає на полиці, <strong>то</strong> різниця з «хочу спробувати» зрозуміла без пояснень. Це критерій 2 з брифу.</td>
+          <td><a href="#competitors">§1</a> патерн 2 · <a href="#patterns">§3</a> причина 1</td></tr>
+        <tr><th>3</th>
+          <td>Модель «заняття → варіанти» є лише в Someday, і там вона поєднана з пушем і таймером <sup><a href="#src-SD-1">SD-1</a> <a href="#src-SD-2">SD-2</a></sup>.</td>
+          <td><strong>Якщо</strong> після тапу по дії показати 3 варіанти з перевіреного, <strong>то</strong> від відкриття до вибору минає 30 секунд або менше. Це цільова гіпотеза брифу, а не дані. Перевіряємо: час і кількість тапів.</td>
+          <td><a href="#competitors">§1</a> відмінність 2 · <a href="#patterns">§3</a> обраний патерн</td></tr>
+        <tr><th>4</th>
+          <td>Ринок сам починає розмову: пуші <sup><a href="#src-SD-2">SD-2</a></sup>, нагадування <sup><a href="#src-DY-2">DY-2</a></sup>. Ми не надсилаємо нічого.</td>
+          <td><strong>Якщо</strong> застосунок додано на початковий екран, <strong>то</strong> людина відкриває його сама, коли є вільний час. На прототипі цього не перевірити, потрібне спостереження після запуску. Як часто люди повертаються без пушів — <span class="unconfirmed">дані не підтверджені</span>.</td>
+          <td><a href="#benchmark">§2</a> К1, Things 3 <sup><a href="#src-TH-1">TH-1</a></sup> · <a href="#patterns">§3</a> №5 не підходить</td></tr>
+        <tr><th>5</th>
+          <td>Українська є лише в «трекерному» Daylio <sup><a href="#src-DY-4">DY-4</a> <a href="#src-SD-3">SD-3</a> <a href="#src-FP-3">FP-3</a> <a href="#src-MP-5">MP-5</a> <a href="#src-LB-6">LB-6</a></sup>.</td>
+          <td><strong>Якщо</strong> інтерфейс український і з теплим тоном, <strong>то</strong> для україномовної аудиторії це відчутна перевага. Чи важлива мова для вибору застосунку — <span class="unconfirmed">дані не підтверджені</span>: додати питання в тест.</td>
+          <td><a href="#competitors">§1</a> відмінність 3, вісь 5</td></tr>
+        <tr><th>6</th>
+          <td>Перегляд сітки дій може стати «аналізом замість вибору», якщо дій багато (06, патерн 1).</td>
+          <td><strong>Якщо</strong> людина зависає саме над сіткою дій, <strong>то</strong> допоможе «вибери за мене» на рівні дій, без фільтрів. До результатів тесту це не входить у MVP.</td>
+          <td><a href="#patterns">§3</a> другий патерн, за умови</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============ Скріни ============ -->
+  <h2 id="screens">Скріни</h2>
+  <p class="muted"><span class="tag">публічні сторінки</span>Знято через Playwright 2026-12-03. Мініатюра обрізана зверху, клік відкриває скрін повністю. Скрінів із власного акаунта немає.</p>
+  <div class="shots">
+    <figure class="shot" id="shot-someday"><a href="screens/04-someday-appstore.png"><img src="screens/04-someday-appstore.png" alt="Сторінка Someday в App Store" loading="lazy"></a><figcaption><b>Someday</b> · App Store</figcaption></figure>
+    <figure class="shot"><a href="screens/04-someday-site.png"><img src="screens/04-someday-site.png" alt="Сайт розробника Someday: домен виставлено на продаж" loading="lazy"></a><figcaption><b>Someday</b> · сайт розробника: домен виставлено на продаж</figcaption></figure>
+    <figure class="shot"><a href="screens/04-fritterpop-appstore.png"><img src="screens/04-fritterpop-appstore.png" alt="Сторінка FritterPop в App Store" loading="lazy"></a><figcaption><b>FritterPop</b> · App Store</figcaption></figure>
+    <figure class="shot"><a href="screens/04-fritterpop-site.png"><img src="screens/04-fritterpop-site.png" alt="Сайт FritterPop" loading="lazy"></a><figcaption><b>FritterPop</b> · сайт</figcaption></figure>
+    <figure class="shot"><a href="screens/04-mapstr-appstore.png"><img src="screens/04-mapstr-appstore.png" alt="Сторінка Mapstr в App Store" loading="lazy"></a><figcaption><b>Mapstr</b> · App Store</figcaption></figure>
+    <figure class="shot"><a href="screens/04-mapstr-googleplay.png"><img src="screens/04-mapstr-googleplay.png" alt="Сторінка Mapstr у Google Play" loading="lazy"></a><figcaption><b>Mapstr</b> · Google Play</figcaption></figure>
+    <figure class="shot"><a href="screens/04-mapstr-site.png"><img src="screens/04-mapstr-site.png" alt="Сайт Mapstr" loading="lazy"></a><figcaption><b>Mapstr</b> · сайт (французькою)</figcaption></figure>
+    <figure class="shot"><a href="screens/04-daylio-appstore.png"><img src="screens/04-daylio-appstore.png" alt="Сторінка Daylio в App Store" loading="lazy"></a><figcaption><b>Daylio</b> · App Store</figcaption></figure>
+    <figure class="shot"><a href="screens/04-daylio-googleplay.png"><img src="screens/04-daylio-googleplay.png" alt="Сторінка Daylio у Google Play" loading="lazy"></a><figcaption><b>Daylio</b> · Google Play</figcaption></figure>
+    <figure class="shot"><a href="screens/04-daylio-site.png"><img src="screens/04-daylio-site.png" alt="Сайт Daylio" loading="lazy"></a><figcaption><b>Daylio</b> · сайт</figcaption></figure>
+    <figure class="shot"><a href="screens/04-letterboxd-appstore.png"><img src="screens/04-letterboxd-appstore.png" alt="Сторінка Letterboxd в App Store" loading="lazy"></a><figcaption><b>Letterboxd</b> · App Store</figcaption></figure>
+    <figure class="shot"><a href="screens/04-letterboxd-googleplay.png"><img src="screens/04-letterboxd-googleplay.png" alt="Сторінка Letterboxd у Google Play" loading="lazy"></a><figcaption><b>Letterboxd</b> · Google Play</figcaption></figure>
+    <figure class="shot"><a href="screens/04-letterboxd-site.png"><img src="screens/04-letterboxd-site.png" alt="Сайт Letterboxd під перевіркою Cloudflare" loading="lazy"></a><figcaption><b>Letterboxd</b> · сайт — <span class="unconfirmed">доступ обмежений</span>: перевірка Cloudflare</figcaption></figure>
+    <figure class="shot"><a href="screens/04-letterboxd-film.png"><img src="screens/04-letterboxd-film.png" alt="Сторінка фільму Letterboxd під перевіркою Cloudflare" loading="lazy"></a><figcaption><b>Letterboxd</b> · сторінка фільму — <span class="unconfirmed">доступ обмежений</span></figcaption></figure>
+    <figure class="shot"><a href="screens/04-letterboxd-list-shuffle.png"><img src="screens/04-letterboxd-list-shuffle.png" alt="Список Letterboxd із Shuffle під перевіркою Cloudflare" loading="lazy"></a><figcaption><b>Letterboxd</b> · список із Shuffle — <span class="unconfirmed">доступ обмежений</span></figcaption></figure>
+  </div>
+
+  <!-- ============ Джерела ============ -->
+  <h2 id="sources">Джерела</h2>
+  <p class="muted">Усі — <span class="tag">публічні сторінки</span>. Повні списки — у <a href="notes/04-matrix.md">04-matrix</a> і <a href="notes/05-benchmark.md">05-benchmark</a>.</p>
+  <dl class="sources">
+    <dt>Someday</dt>
+    <dd><ul>
+      <li id="src-SD-1">SD-1 — маркетингові скриншоти App Store · <a href="screens/04-someday-appstore.png">скрін</a> · <a href="https://apps.apple.com/ua/app/id1554413260">apps.apple.com</a></li>
+      <li id="src-SD-2">SD-2 — опис App Store, там само</li>
+      <li id="src-SD-3">SD-3 — iTunes Lookup API, поле <code>languageCodesISO2A</code></li>
+      <li id="src-SD-4">SD-4 — відгуки App Store (US, GB)</li>
+    </ul></dd>
+    <dt>FritterPop</dt>
+    <dd><ul>
+      <li id="src-FP-1">FP-1 — маркетингові скриншоти App Store · <a href="screens/04-fritterpop-appstore.png">скрін</a> · <a href="https://apps.apple.com/ua/app/id6523413539">apps.apple.com</a></li>
+      <li id="src-FP-2">FP-2 — опис App Store</li>
+      <li id="src-FP-3">FP-3 — iTunes Lookup API</li>
+    </ul></dd>
+    <dt>Mapstr</dt>
+    <dd><ul>
+      <li id="src-MP-1">MP-1 — маркетингові скриншоти App Store · <a href="screens/04-mapstr-appstore.png">скрін</a> · <a href="https://apps.apple.com/ua/app/id917288465">apps.apple.com</a></li>
+      <li id="src-MP-2">MP-2 — опис App Store</li>
+      <li id="src-MP-3">MP-3 — сайт · <a href="screens/04-mapstr-site.png">скрін</a> · <a href="https://mapstr.com">mapstr.com</a></li>
+      <li id="src-MP-4">MP-4 — відгуки App Store (GB)</li>
+      <li id="src-MP-5">MP-5 — iTunes Lookup API</li>
+    </ul></dd>
+    <dt>Daylio</dt>
+    <dd><ul>
+      <li id="src-DY-1">DY-1 — маркетингові скриншоти App Store · <a href="screens/04-daylio-appstore.png">скрін</a> · <a href="https://apps.apple.com/ua/app/id1194023242">apps.apple.com</a></li>
+      <li id="src-DY-2">DY-2 — опис App Store і сайт · <a href="screens/04-daylio-site.png">скрін</a> · <a href="https://daylio.net">daylio.net</a></li>
+      <li id="src-DY-3">DY-3 — відгук App Store (US)</li>
+      <li id="src-DY-4">DY-4 — iTunes Lookup API</li>
+    </ul></dd>
+    <dt>Letterboxd</dt>
+    <dd><ul>
+      <li id="src-LB-1">LB-1 — маркетингові скриншоти App Store · <a href="screens/04-letterboxd-appstore.png">скрін</a> · <a href="https://apps.apple.com/ua/app/id1054271011">apps.apple.com</a></li>
+      <li id="src-LB-2">LB-2 — опис App Store</li>
+      <li id="src-LB-3">LB-3 — текст сайту · <a href="https://letterboxd.com">letterboxd.com</a></li>
+      <li id="src-LB-4">LB-4 — текст публічного списку з Shuffle · <a href="https://letterboxd.com/official/list/letterboxds-top-500-films/by/shuffle/">letterboxd.com</a></li>
+      <li id="src-LB-5">LB-5 — відгуки App Store (US, GB)</li>
+      <li id="src-LB-6">LB-6 — iTunes Lookup API</li>
+    </ul></dd>
+    <dt>Бенчмарк</dt>
+    <dd><ul>
+      <li id="src-GS-1">GS-1 — Gentler Streak, App Store · <a href="https://apps.apple.com/us/app/id1576857102">apps.apple.com</a></li>
+      <li id="src-GS-2">GS-2 — Apple Developer, «Behind the Design: Gentler Streak» · <a href="https://developer.apple.com/news/?id=3m0ht22s">developer.apple.com</a></li>
+      <li id="src-FI-2">FI-2 — Finch Help, «Understanding Streaks» · <a href="https://help.finchcare.com/hc/en-us/articles/37780736136205-Understanding-Streaks">help.finchcare.com</a></li>
+      <li id="src-FI-4">FI-4 — Mobbin, «Streaks are about losing» · <a href="https://mobbin.com/blog/streaks-are-about-losing-a-study-of-859-streak-designs">mobbin.com</a></li>
+      <li id="src-HW-1">HW-1 — How We Feel, App Store · <a href="https://apps.apple.com/us/app/how-we-feel/id1562706384">apps.apple.com</a></li>
+      <li id="src-HW-2">HW-2 — How We Feel, сайт · <a href="https://howwefeel.org">howwefeel.org</a></li>
+      <li id="src-AR-1">AR-1 — Are.na, Wikipedia · <a href="https://wikipedia.com/wiki/Are.na">wikipedia</a></li>
+      <li id="src-AR-2">AR-2 — Are.na, App Store · <a href="https://apps.apple.com/th/app/are-na/id1299153149">apps.apple.com</a></li>
+      <li id="src-AR-3">AR-3 — Are.na, About / Pricing · <a href="https://www.are.na/about">are.na/about</a></li>
+      <li id="src-TH-1">TH-1 — Things 3, App Store · <a href="https://apps.apple.com/app/id904237743">apps.apple.com</a></li>
+      <li id="src-TH-3">TH-3 — Things, Wikipedia · <a href="https://en.wikipedia.org/wiki/Things_(software)">wikipedia</a></li>
+    </ul></dd>
+  </dl>
+</main>
+</body>
+</html>

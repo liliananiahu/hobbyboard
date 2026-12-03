@@ -45,17 +45,20 @@
 
 .nav__list .nav__list { padding-left: 14px; }
 
-.nav__list a {
+/* Явні кольори: стилі сторінки (p, li, a) не мають перебивати навігатор. */
+.nav li { color: var(--nav-text); }
+
+.nav .nav__list a {
   display: block;
   padding: 4px 8px;
   border-radius: 4px;
-  color: inherit;
+  color: var(--nav-text);
   text-decoration: none;
 }
 
-.nav__list a:hover { background: var(--nav-line); }
+.nav .nav__list a:hover { background: var(--nav-line); text-decoration: none; }
 
-.nav__list a[aria-current="page"] {
+.nav .nav__list a[aria-current="page"] {
   background: var(--nav-current-bg);
   font-weight: 600;
 }

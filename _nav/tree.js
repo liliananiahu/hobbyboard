@@ -12,5 +12,8 @@
  *   { branch: "Назва гілки", pages: [ ...сторінки ] }
  */
 window.NAV_TREE = [
-  { title: "Старт", path: "index.html" }
+  { title: "Старт", path: "index.html" },
+  { branch: "Ресерч", pages: [
+    { title: "Зведення ресерчу", path: "research/research.html" }
+  ] }
 ];
