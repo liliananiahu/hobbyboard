@@ -24,6 +24,7 @@
 |---|---|
 | [CLAUDE.md](./CLAUDE.md) | повний бриф продукту, правила навігатора й імен |
 | [index.html](./index.html) | стартова сторінка репо з навігатором |
+| [files.html](./files.html) · [на сайті](https://liliananiahu.github.io/hobbyboard/files.html) | усі файли репо з посиланнями |
 | [research/](./research/) | дослідження |
 | [research/research.md](./research/research.md) | **зведення дослідження:** конкуренти, бенчмарк, патерн, гіпотези |
 | [research/research.html](./research/research.html) · [на сайті](https://liliananiahu.github.io/hobbyboard/research/research.html) | те саме зведення сторінкою зі скрінами |

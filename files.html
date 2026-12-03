@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HobbyBoard — усі файли</title>
+  <script src="_nav/nav.js" data-root="./" defer></script>
+  <style>
+    body {
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      color: #222;
+    }
+    main { max-width: 820px; padding: 40px 32px 64px; }
+    h1 { margin: 0 0 4px; font-size: 28px; }
+    .note { margin: 0 0 24px; color: #6b6b70; font-size: 14px; }
+    h2 { margin: 36px 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6b6b70; }
+    a { color: #2456c7; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ul.files { list-style: none; margin: 0; padding: 0; border-top: 1px solid #e2e2e5; }
+    ul.files li {
+      display: grid; grid-template-columns: 150px 1fr auto; gap: 4px 16px; align-items: baseline;
+      padding: 12px 0; border-bottom: 1px solid #e2e2e5;
+    }
+    .label { font-weight: 600; font-size: 14px; letter-spacing: 0.02em; }
+    .what code { font-size: 13px; color: #555; }
+    .what small { display: block; color: #6b6b70; font-size: 13.5px; }
+    .links { white-space: nowrap; font-size: 14px; }
+    .links a + a::before { content: "·"; color: #bbb; margin: 0 8px; }
+    @media (max-width: 640px) {
+      main { padding: 28px 18px 48px; }
+      ul.files li { grid-template-columns: 1fr; }
+      .links { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Усі файли</h1>
+    <p class="note">Усе, що створено в репо, з посиланнями. «Відкрити» веде до файла поруч (працює і з диска, і на сайті). «На GitHub» відкриває markdown з форматуванням, бо сайт віддає <code>.md</code> як простий текст.</p>
+
+    <h2>Бриф і правила</h2>
+    <ul class="files">
+      <li>
+        <span class="label">БРИФ</span>
+        <span class="what"><code>CLAUDE.md</code><small>повний бриф продукту, правила навігатора й імен</small></span>
+        <span class="links"><a href="CLAUDE.md">відкрити</a><a href="https://github.com/liliananiahu/hobbyboard/blob/main/CLAUDE.md">на GitHub</a></span>
+      </li>
+      <li>
+        <span class="label">README</span>
+        <span class="what"><code>README.md</code><small>коротко про продукт та індекс артефактів</small></span>
+        <span class="links"><a href="README.md">відкрити</a><a href="https://github.com/liliananiahu/hobbyboard/blob/main/README.md">на GitHub</a></span>
+      </li>
+      <li>
+        <span class="label">СТАРТ</span>
+        <span class="what"><code>index.html</code><small>стартова сторінка з описом продукту</small></span>
+        <span class="links"><a href="index.html">відкрити</a></span>
+      </li>
+    </ul>
+
+    <h2>Ресерч</h2>
+    <ul class="files">
+      <li>
+        <span class="label">ЗВЕДЕННЯ</span>
+        <span class="what"><code>research/research.html</code><small>конкуренти, бенчмарк, патерни, висновки — сторінкою зі скрінами</small></span>
+        <span class="links"><a href="research/research.html">відкрити</a></span>
+      </li>
+      <li>
+        <span class="label">ЗВЕДЕННЯ</span>
+        <span class="what"><code>research/research.md</code><small>те саме зведення в markdown — джерело для сторінки</small></span>
+        <span class="links"><a href="research/research.md">відкрити</a><a href="https://github.com/liliananiahu/hobbyboard/blob/main/research/research.md">на GitHub</a></span>
+      </li>
+      <li>
+        <span class="label">КОНКУРЕНТИ</span>
+        <span class="what"><code>research/notes/03-competitors.md</code><small>крок 03: хард, софт, аспіраційні — по п'ять у групі</small></span>
+        <span class="links"><a href="research/notes/03-competitors.md">відкрити</a><a href="https://github.com/liliananiahu/hobbyboard/blob/main/research/notes/03-competitors.md">на GitHub</a></span>
+      </li>
+      <li>
+        <span class="label">МАТРИЦЯ</span>
+        <span class="what"><code>research/notes/04-matrix.md</code><small>крок 04: 5 конкурентів за осями під HobbyBoard, з джерелами</small></span>
+        <span class="links"><a href="research/notes/04-matrix.md">відкрити</a><a href="https://github.com/liliananiahu/hobbyboard/blob/main/research/notes/04-matrix.md">на GitHub</a></span>
+      </li>
+      <li>
+        <span class="label">БЕНЧМАРК</span>
+        <span class="what"><code>research/notes/05-benchmark.md</code><small>крок 05: вимір «тиск трекерів, серій і нагадувань», оцінки й механізми</small></span>
+        <span class="links"><a href="research/notes/05-benchmark.md">відкрити</a><a href="https://github.com/liliananiahu/hobbyboard/blob/main/research/notes/05-benchmark.md">на GitHub</a></span>
+      </li>
+      <li>
+        <span class="label">ПАТЕРНИ</span>
+        <span class="what"><code>research/notes/06-patterns.md</code><small>крок 06: 5 UX-патернів для ключової задачі і вибір під наш контекст</small></span>
+        <span class="links"><a href="research/notes/06-patterns.md">відкрити</a><a href="https://github.com/liliananiahu/hobbyboard/blob/main/research/notes/06-patterns.md">на GitHub</a></span>
+      </li>
+    </ul>
+
+    <h2>Скріни · публічні сторінки</h2>
+    <ul class="files">
+      <li><span class="label">SOMEDAY</span><span class="what"><code>research/screens/04-someday-*.png</code></span><span class="links"><a href="research/screens/04-someday-appstore.png">App Store</a><a href="research/screens/04-someday-site.png">сайт</a></span></li>
+      <li><span class="label">FRITTERPOP</span><span class="what"><code>research/screens/04-fritterpop-*.png</code></span><span class="links"><a href="research/screens/04-fritterpop-appstore.png">App Store</a><a href="research/screens/04-fritterpop-site.png">сайт</a></span></li>
+      <li><span class="label">MAPSTR</span><span class="what"><code>research/screens/04-mapstr-*.png</code></span><span class="links"><a href="research/screens/04-mapstr-appstore.png">App Store</a><a href="research/screens/04-mapstr-googleplay.png">Google Play</a><a href="research/screens/04-mapstr-site.png">сайт</a></span></li>
+      <li><span class="label">DAYLIO</span><span class="what"><code>research/screens/04-daylio-*.png</code></span><span class="links"><a href="research/screens/04-daylio-appstore.png">App Store</a><a href="research/screens/04-daylio-googleplay.png">Google Play</a><a href="research/screens/04-daylio-site.png">сайт</a></span></li>
+      <li><span class="label">LETTERBOXD</span><span class="what"><code>research/screens/04-letterboxd-*.png</code><small>сайт, фільм і список — доступ обмежений (перевірка Cloudflare)</small></span><span class="links"><a href="research/screens/04-letterboxd-appstore.png">App Store</a><a href="research/screens/04-letterboxd-googleplay.png">Google Play</a><a href="research/screens/04-letterboxd-site.png">сайт</a><a href="research/screens/04-letterboxd-film.png">фільм</a><a href="research/screens/04-letterboxd-list-shuffle.png">список</a></span></li>
+    </ul>
+
+    <h2>Навігатор</h2>
+    <ul class="files">
+      <li>
+        <span class="label">ДЕРЕВО</span>
+        <span class="what"><code>_nav/tree.js</code><small>список сторінок, з якого будується меню</small></span>
+        <span class="links"><a href="_nav/tree.js">відкрити</a><a href="https://github.com/liliananiahu/hobbyboard/blob/main/_nav/tree.js">на GitHub</a></span>
+      </li>
+      <li>
+        <span class="label">СКРИПТ</span>
+        <span class="what"><code>_nav/nav.js</code><small>будує меню на кожній сторінці</small></span>
+        <span class="links"><a href="_nav/nav.js">відкрити</a><a href="https://github.com/liliananiahu/hobbyboard/blob/main/_nav/nav.js">на GitHub</a></span>
+      </li>
+      <li>
+        <span class="label">СТИЛІ</span>
+        <span class="what"><code>_nav/nav.css</code><small>нейтральний вигляд меню</small></span>
+        <span class="links"><a href="_nav/nav.css">відкрити</a><a href="https://github.com/liliananiahu/hobbyboard/blob/main/_nav/nav.css">на GitHub</a></span>
+      </li>
+    </ul>
+
+    <h2>Службові</h2>
+    <ul class="files">
+      <li><span class="label">.NOJEKYLL</span><span class="what"><code>.nojekyll</code><small>порожній файл: без нього GitHub Pages не віддає теку <code>_nav/</code></small></span><span class="links"><a href="https://github.com/liliananiahu/hobbyboard/blob/main/.nojekyll">на GitHub</a></span></li>
+      <li><span class="label">.GITIGNORE</span><span class="what"><code>.gitignore</code><small>що не потрапляє в репо</small></span><span class="links"><a href="https://github.com/liliananiahu/hobbyboard/blob/main/.gitignore">на GitHub</a></span></li>
+    </ul>
+  </main>
+</body>
+</html>
