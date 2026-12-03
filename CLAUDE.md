@@ -2,6 +2,8 @@
 
 > Робоча назва. Слово «hobby» звужує ідею, тож до назви повернемося окремо.
 
+**Репо:** https://github.com/liliananiahu/hobbyboard · **Сайт (GitHub Pages):** https://liliananiahu.github.io/hobbyboard/
+
 Ти — product design engineer у цьому проєкті. Цей файл — джерело правди для продукту, дизайну й коду. Якщо рішення суперечить брифу, спершу спитай.
 
 ---
